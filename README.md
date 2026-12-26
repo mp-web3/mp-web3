@@ -1,12 +1,13 @@
-## How do you know the agent fixed the bug?
+## How much work can we reliably delegate to AI?
 
-I built [Qualito](https://github.com/mp-web3/qualito) to track what happens during a Claude Code session. [One of its checks](https://github.com/mp-web3/qualito/blob/b5c6bd8728e7ede173499049e97a61c33b9c81e8/src/qualito/core/evaluator.py#L61-L66) gives an agent credit for using at least three different tools. A single edit might fix the bug. Ten tools could leave it untouched.
+I’m Mattia, an AI engineer at [Propeller Heads](https://github.com/propeller-heads). I build agents and workflows to expand what one person can accomplish. I use them to review code, prepare releases and write operational reports.
 
-That’s why I’m interested in the link between observability and evaluation. For a bug fix, the evidence I’d want is a test that fails on the original code and passes with the patch.
+For pull requests, I give one agent the diff and ask another to verify the findings. I decide which issues need a fix. I’ve built a personal framework around these workflows so I can reuse checks and carry context across repositories. It’s made me much more productive and helped me avoid correcting the same mistakes over and over.
 
-### Other tools I built for my own work
+### Open-source tools I built for my own work
 
-- [Jarvis](https://github.com/mp-web3/jarvis-v3) lets me talk to Claude Code. Speech recognition and playback run on my Mac. The tricky part was [telling a pause from the end of a sentence](https://github.com/mp-web3/jarvis-v3/blob/1fb70d32987fa0cc4c55ea805215248357e4be11/jarvis/pipeline.py#L149-L194).
-- [Claude Starter Kit](https://github.com/mp-web3/claude-starter-kit) packages my setup for keeping tasks and context across sessions, with [checks before commands run](https://github.com/mp-web3/claude-starter-kit/blob/main/scripts/global-guard.py).
+- **[Claude Starter Kit](https://github.com/mp-web3/claude-starter-kit)** carries context between sessions and [checks commands before they run](https://github.com/mp-web3/claude-starter-kit/blob/546c72c57357d07c6e62cb0daa0937dd6d347ba4/scripts/global-guard.py#L86-L93). One rule blocks `git add .env` before it can stage a file that may contain credentials.
+- **[Qualito](https://github.com/mp-web3/qualito)** tracks Claude Code sessions. A synthetic bug-fixing session scored 100/100 after the agent only read files. [One check](https://github.com/mp-web3/qualito/blob/b5c6bd8728e7ede173499049e97a61c33b9c81e8/src/qualito/core/evaluator.py#L61-L66) rewards using three different tools. For a bug fix, I’d want a test that fails before the patch and passes after it.
+- **[Jarvis](https://github.com/mp-web3/jarvis-v3)** lets me talk to Claude Code. Speech recognition and playback run on my Mac. The tricky part was [telling a pause from the end of a sentence](https://github.com/mp-web3/jarvis-v3/blob/1fb70d32987fa0cc4c55ea805215248357e4be11/jarvis/pipeline.py#L149-L194).
 
-I work on trading software at [Propeller Heads](https://github.com/propeller-heads). If your team still checks something by hand after the software says it’s done, I’d love to hear what you look for. [Find me on LinkedIn](https://www.linkedin.com/in/mattia-papa/).
+What do you still check by hand after an agent says it’s done? [Let’s talk on LinkedIn](https://www.linkedin.com/in/mattia-papa/) or [visit my website](https://mattiapapa.dev/).
